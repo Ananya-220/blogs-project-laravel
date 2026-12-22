@@ -36,7 +36,7 @@ class RolesPermissionsController extends Controller
         }
 
         return view('admin.role.assign-permissions', compact('role', 'permissions'));
-     }
+    }
 
     public function updatePermissions(Request $request, Role $role)
     {
@@ -70,9 +70,10 @@ class RolesPermissionsController extends Controller
             'name' => $request->name,
         ]);
 
+        session()->flash('success', 'Role created successfully.');
+
         return response()->json([
             'status' => true,
-            'message' => 'Role created successfully.',
         ]);
     }
 
@@ -105,9 +106,10 @@ class RolesPermissionsController extends Controller
             'name' => $request->name,
         ]);
 
+        session()->flash('success', 'Role updated successfully.');
+
         return response()->json([
             'status' => true,
-            'message' => 'Role updated successfully.',
         ]);
     }
 
@@ -118,9 +120,10 @@ class RolesPermissionsController extends Controller
     {
         $role->delete();
 
+        session()->flash('success', 'Role deleted successfully.');
+
         return response()->json([
             'status' => true,
-            'message' => 'Role deleted successfully.'
         ]);
     }
 

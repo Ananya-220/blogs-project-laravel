@@ -61,7 +61,7 @@
 
         <x-admin.navbar />
 
-        <main class="body flex-grow-1">
+        <main class="body grow">
             <div class="container-lg px-4">
 
                 {{ $slot }}
