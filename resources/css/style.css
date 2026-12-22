@@ -1,0 +1,8 @@
+#myTable tbody tr.text-danger td {
+    color: #dc3545 !important;
+}
+
+#myTable tbody tr.text-success td {
+    color: #198754 !important;
+}
+

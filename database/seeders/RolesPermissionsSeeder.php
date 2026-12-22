@@ -1,0 +1,59 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class RolesPermissionsSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        // Create Permissions
+        $permissions = [
+
+            // Posts
+            'view posts',
+            'create posts',
+            'edit posts',
+            'delete posts',
+
+            // Categories
+            'view categories',
+            'create categories',
+            'edit categories',
+            'delete categories',
+
+            // Users
+            'view users',
+            'create users',
+            'edit users',
+            'delete users',
+
+            // Roles
+            'view roles',
+            'create roles',
+            'edit roles',
+            'delete roles',
+        ];
+
+        foreach ($permissions as $permission) {
+            Permission::firstOrCreate([
+                'name' => $permission,
+            ]);
+        }
+
+        // Create Roles
+        $roles = ['Admin', 'Author', 'User'];
+
+        foreach ($roles as $role) {
+            Role::firstOrCreate([
+                'name' => $role,
+            ]);
+        }
+    }
+}
