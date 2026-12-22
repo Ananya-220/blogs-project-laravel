@@ -1,4 +1,4 @@
-<x-admin.layout title="Roles and Permissions">
+<x-admin.layout title="Admin - Roles and Permissions">
 
     <div class="d-flex justify-content-between align-items-center mb-4 mt-1">
 

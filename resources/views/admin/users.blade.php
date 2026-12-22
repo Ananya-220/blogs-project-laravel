@@ -1,4 +1,4 @@
-<x-admin.layout title="Users">
+<x-admin.layout title="Admin - Users">
 
     <h1 class="mt-1">Users</h1>
 

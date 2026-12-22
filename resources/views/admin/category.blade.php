@@ -1,4 +1,4 @@
-<x-admin.layout title="Category">
+<x-admin.layout title="Admin - Category">
 
     <h1 class="mt-1">Categories</h1>
 

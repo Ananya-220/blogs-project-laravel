@@ -1,4 +1,4 @@
-<x-admin.layout title="Dashboard">
+<x-admin.layout title="Admin - Dashboard">
 
     <h1 class="mt-1">Dashboard</h1>
 
