@@ -3,8 +3,8 @@
         <div class="sidebar-brand me-auto">
             <img class="sidebar-brand-full" src="{{ asset('images/omnivibe-logo-dark.png') }}" width="220" height="49"
                 alt="Omnivibe">
-            <img class="sidebar-brand-narrow" src="{{ asset('images/omnivibe-logo-light.png') }}" width="220" height="49"
-                alt="Omnivibe">
+            <img class="sidebar-brand-narrow" src="{{ asset('images/omnivibe-logo-light.png') }}" width="32"
+                height="32" alt="OmniVibe">
         </div>
         <button class="btn-close d-lg-none" type="button" data-coreui-theme="dark" aria-label="Close"
             onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">
