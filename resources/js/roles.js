@@ -11,7 +11,7 @@ $(function () {
                 $('#createRoleModalContent').html(response);
                 let modalElement = document.getElementById('createRoleModal');
                 let modal = coreui.Modal.getInstance(modalElement);
-                if (modal == null) {
+                if (!modal) {
                     modal = new coreui.Modal(modalElement);
                 }
                 modal.show();
@@ -94,7 +94,7 @@ $(document).on('click', '.editRoleBtn', function (e) {
             $('#editRoleModalContent').html(response);
             let modalElement = document.getElementById('editRoleModal');
             let modal = coreui.Modal.getInstance(modalElement);
-            if (modal == null) {
+            if (!modal) {
                 modal = new coreui.Modal(modalElement);
             }
             modal.show();
@@ -152,7 +152,7 @@ $(document).on('click', '.deleteRoleBtn', function (e) {
             $('#deleteRoleModalContent').html(response);
             let modalElement = document.getElementById('deleteRoleModal');
             let modal = coreui.Modal.getInstance(modalElement);
-            if (modal == null) {
+            if (!modal) {
                 modal = new coreui.Modal(modalElement);
             }
             modal.show();
