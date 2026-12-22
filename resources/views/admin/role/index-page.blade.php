@@ -19,6 +19,12 @@
     {{-- Create Role Modal --}}
     <x-admin.modal id="createRoleModal" title="Create New Role" />
 
+    {{-- Edit Role Modal --}}
+    <x-admin.modal id="editRoleModal" title="Edit Role" />
+
+    {{-- Delete Role Modal --}}
+    <x-admin.modal id="deleteRoleModal" title="Delete Role" />
+
 
     {{-- Roles Cards --}}
     <div class="row g-4 mt-2">
@@ -43,42 +49,31 @@
 
                         </li>
 
-
                         <li>
 
-                            <a class="dropdown-item" href="#">
+                            <a href="#" class="dropdown-item editRoleBtn"
+                                data-url="{{ route('roles.edit', $role->id) }}">
 
                                 <i class="fa-solid fa-pen me-2"></i>
-
                                 Edit
 
                             </a>
 
                         </li>
 
-
                         <li>
 
-                            <hr class="dropdown-divider">
-
-                        </li>
-
-
-                        <li>
-
-                            <a class="dropdown-item text-danger" href="#">
+                            <a href="#" class="dropdown-item text-danger deleteRoleBtn"
+                                data-url="{{ route('roles.delete', $role) }}">
 
                                 <i class="fa-solid fa-trash me-2"></i>
-
                                 Delete
 
                             </a>
 
                         </li>
 
-
                     </x-slot:actions>
-
 
                 </x-admin.card>
 

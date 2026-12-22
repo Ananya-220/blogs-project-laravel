@@ -17,35 +17,36 @@ class RolesPermissionsController extends Controller
         $roles = Role::with('permissions')->get();
         $permissions = Permission::all();
 
-        return view('admin.role', compact('roles', 'permissions'));
+        return view('admin.role.index-page', compact('roles', 'permissions'));
     }
 
     public function getPermissions(Role $role)
     {
-        $permissions = Permission::all()->groupBy(function ($permission) {
-            return explode(' ', $permission->name)[1];
-        });
+        $allPermissions = Permission::all();
 
-        return view('admin.role.assign-permissions', compact(
-            'role',
-            'permissions'
-        ));
-    }
+        $permissions = [];
+
+        foreach ($allPermissions as $permission) {
+
+            $parts = explode(' ', $permission->name);
+
+            $module = $parts[1];
+
+            $permissions[$module][] = $permission;
+        }
+
+        return view('admin.role.assign-permissions', compact('role', 'permissions'));
+     }
 
     public function updatePermissions(Request $request, Role $role)
     {
-        $permissions = Permission::whereIn(
-            'id',
-            $request->permissions ?? []
-        )->get();
+        $permissionIds = $request->permissions ?? [];
 
+        $permissions = Permission::whereIn('id', $permissionIds)->get();
 
         $role->syncPermissions($permissions);
 
-
-        return redirect()
-            ->back()
-            ->with('success', 'Permissions updated successfully');
+        return back()->with('success', 'Permissions updated successfully.');
     }
 
     /**
@@ -78,32 +79,53 @@ class RolesPermissionsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show()
     {
-        //
+        return view('admin.role.index-page');
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Role $role)
     {
-        //
+        return view('admin.role.edit-role', compact('role'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Role $role)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255|unique:roles,name,' . $role->id,
+        ]);
+
+        $role->update([
+            'name' => $request->name,
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Role updated successfully.',
+        ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Role $role)
     {
-        //
+        $role->delete();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Role deleted successfully.'
+        ]);
+    }
+
+    public function destroyModal(Role $role)
+    {
+        return view('admin.role.delete-role', compact('role'));
     }
 }

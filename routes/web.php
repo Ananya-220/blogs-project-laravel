@@ -41,13 +41,8 @@ Route::get('/roles/{role}/permissions', [RolesPermissionsController::class, 'get
 Route::put('/roles/{role}/permissions',
     [RolesPermissionsController::class,'updatePermissions']
 )->name('roles.permissions.update');
+Route::get('/roles/{role}/delete', [RolesPermissionsController::class, 'destroyModal'])
+    ->name('roles.delete');
 
 // Logout Page
 Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout')->middleware('auth');
-
-
-
-
-
-
-

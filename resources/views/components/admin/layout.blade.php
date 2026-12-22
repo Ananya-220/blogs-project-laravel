@@ -77,24 +77,10 @@
     <script src="https://code.jquery.com/jquery-4.1.0.min.js"
         integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-
-            document.querySelectorAll('.flash-message').forEach(function(alertElement) {
-
-                setTimeout(function() {
-
-                    // If CoreUI/Bootstrap Alert API is available
-                    if (window.bootstrap && bootstrap.Alert) {
-                        bootstrap.Alert.getOrCreateInstance(alertElement).close();
-                    } else {
-                        // Fallback
-                        alertElement.remove();
-                    }
-
-                }, 3000);
-
-            });
-
+        $(function() {
+            setTimeout(function() {
+                $('.flash-message').fadeOut(500);
+            }, 3000);
         });
     </script>
     <script src="{{ asset('admin/css/vendors/simplebar/js/simplebar.min.js') }}"></script>

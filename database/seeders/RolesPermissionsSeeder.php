@@ -39,6 +39,13 @@ class RolesPermissionsSeeder extends Seeder
             'create roles',
             'edit roles',
             'delete roles',
+
+            // Comments
+            'view comments',
+            'create comments',
+            'edit comments',
+            'delete comments',
+
         ];
 
         foreach ($permissions as $permission) {
