@@ -12,7 +12,7 @@
     </div>
     <ul class="sidebar-nav" data-coreui="navigation" data-simplebar>
         <li class="nav-title">HOME</li>
-        <li class="nav-item mt-3">
+        <li class="nav-item">
             <a class="nav-link" href="{{ route('dashboard') }}">
                 <i class="fa-solid fa-house me-5"></i>
                 Dashboard

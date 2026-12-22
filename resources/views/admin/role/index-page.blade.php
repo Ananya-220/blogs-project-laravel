@@ -15,7 +15,6 @@
 
     </div>
 
-
     {{-- Create Role Modal --}}
     <x-admin.modal id="createRoleModal" title="Create New Role" />
 
@@ -24,7 +23,6 @@
 
     {{-- Delete Role Modal --}}
     <x-admin.modal id="deleteRoleModal" title="Delete Role" />
-
 
     {{-- Roles Cards --}}
     <div class="row g-4 mt-2">
@@ -82,9 +80,7 @@
 
     </div>
 
-
     {{-- Permission Section Loaded Through AJAX --}}
     <div id="permissionSection" class="mt-5"></div>
-
 
 </x-admin.layout>
