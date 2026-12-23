@@ -23,8 +23,15 @@ class DatabaseSeeder extends Seeder
             'password' => '12345678'
         ]);
 
+        $author = User::create([
+            'name' => 'Ana' ,
+            'email' => 'ana@example.com' ,
+            'password' => '12345678'
+        ]);
+
         $this->call([RolesPermissionsSeeder::class]);
 
         $admin->assignRole('Admin');
+        $author->assignRole('Author');
     }
 }

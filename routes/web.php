@@ -23,7 +23,7 @@ Route::get('/login', [SessionsController::class, 'create'])->name('login')->midd
 Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
 
 // Admin Panel
-Route::middleware(['auth', 'role:Admin'])->group(function () {
+Route::middleware(['auth', 'permission:view roles'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
