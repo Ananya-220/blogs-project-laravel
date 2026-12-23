@@ -62,5 +62,17 @@ class RolesPermissionsSeeder extends Seeder
                 'name' => $role,
             ]);
         }
+
+        $admin = Role::firstOrCreate(['name' => 'Admin']);
+
+        $admin->givePermissionTo(Permission::all());
+
+        $author = Role::firstOrCreate(['name' => 'Author']);
+
+        $author->givePermissionTo(['view posts','create posts','edit posts','delete posts','view categories','view comments','create comments','edit comments','delete comments']);
+
+        $user = Role::firstOrCreate(['name' => 'User']);
+
+        $user->givePermissionTo(['view posts','view categories','create comments']);
     }
 }

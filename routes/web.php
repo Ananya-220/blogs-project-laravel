@@ -22,27 +22,25 @@ Route::post('/register', [RegisterController::class, 'store'])->middleware('gues
 Route::get('/login', [SessionsController::class, 'create'])->name('login')->middleware('guest');
 Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
 
-// Dashboard Page
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard')->middleware('auth');
+// Admin Panel
+Route::middleware(['auth', 'role:Admin'])->group(function () {
 
-// Posts Page
-Route::resource('/posts', PostsController::class);
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-// Category Page
-Route::resource('/category', CategoryController::class);
+    Route::resource('posts', PostsController::class);
+    Route::resource('category', CategoryController::class);
+    Route::resource('users', UsersController::class);
+    Route::resource('roles', RolesPermissionsController::class);
 
-// Users Page
-Route::resource('/users', UsersController::class);
+    Route::get('/roles/{role}/permissions', [RolesPermissionsController::class, 'getPermissions'])
+        ->name('roles.permissions');
 
-// Roles and Permissions Page
-Route::resource('/roles' , RolesPermissionsController::class);
-Route::get('/roles/{role}/permissions', [RolesPermissionsController::class, 'getPermissions'])
-    ->name('roles.permissions');
-Route::put('/roles/{role}/permissions',
-    [RolesPermissionsController::class,'updatePermissions']
-)->name('roles.permissions.update');
-Route::get('/roles/{role}/delete', [RolesPermissionsController::class, 'destroyModal'])
-    ->name('roles.delete');
+    Route::put('/roles/{role}/permissions', [RolesPermissionsController::class, 'updatePermissions'])
+        ->name('roles.permissions.update');
 
-// Logout Page
-Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout')->middleware('auth');
+    Route::get('/roles/{role}/delete', [RolesPermissionsController::class, 'destroyModal'])
+        ->name('roles.delete');
+
+    Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout')->middleware('auth');
+});
+

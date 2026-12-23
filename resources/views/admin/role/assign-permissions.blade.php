@@ -1,9 +1,11 @@
 <div class="card">
+
     <div class="card-header">
         <h5 class="mb-0">
             Assign Permissions - {{ $role->name }}
         </h5>
     </div>
+    
     <div class="card-body">
         <form action="{{ route('roles.permissions.update', $role->id) }}" method="POST">
             @csrf
@@ -39,4 +41,5 @@
             </button>
         </form>
     </div>
+
 </div>
