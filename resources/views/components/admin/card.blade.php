@@ -30,7 +30,7 @@
 
                     <button class="btn btn-sm rounded-circle" data-coreui-toggle="dropdown">
 
-                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                        <i class="fa-solid fa-ellipsis-vertical text-black"></i>
 
                     </button>
 
