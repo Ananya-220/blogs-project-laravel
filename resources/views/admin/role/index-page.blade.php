@@ -9,7 +9,7 @@
         <button id="addRole" class="btn btn-primary" data-url="{{ route('roles.create') }}">
 
             <i class="fa-solid fa-plus me-2"></i>
-            Create Role
+            Add Role
 
         </button>
 
@@ -31,7 +31,6 @@
             <div class="col-md-6 col-lg-4 col-xl-3">
 
                 <x-admin.card :title="$role->name" :subtitle="$role->permissions->count() . ' Permissions'" icon="fa-solid fa-user-shield" color="primary">
-
 
                     <x-slot:actions>
 

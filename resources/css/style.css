@@ -6,3 +6,10 @@
     color: #198754 !important;
 }
 
+.btn i {
+    color: white;
+}
+
+.badge {
+    color: white;
+}

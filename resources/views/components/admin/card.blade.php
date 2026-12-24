@@ -1,6 +1,6 @@
 @props(['title', 'subtitle' => null, 'icon' => 'fa-solid fa-folder', 'color' => 'primary'])
 
-<div class="card h-100 shadow-sm border-0">
+<div class="card h-100 shadow-sm border-0 mt-2">
     <div class="card-body">
 
         <div class="d-flex justify-content-between align-items-start">
@@ -16,7 +16,7 @@
                         {{ $title }}
                     </h5>
 
-                    @if ($subtitle)
+                    @if (!is_null($subtitle))
                         <small class="text-body-secondary">
                             {{ $subtitle }}
                         </small>
@@ -28,7 +28,7 @@
             @isset($actions)
                 <div class="dropdown">
 
-                    <button class="btn btn-light btn-sm rounded-circle" data-coreui-toggle="dropdown">
+                    <button class="btn btn-sm rounded-circle" data-coreui-toggle="dropdown">
 
                         <i class="fa-solid fa-ellipsis-vertical"></i>
 

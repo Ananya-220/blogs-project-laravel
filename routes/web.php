@@ -23,7 +23,7 @@ Route::get('/login', [SessionsController::class, 'create'])->name('login')->midd
 Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
 
 // Admin Panel
-Route::middleware(['auth', 'permission:view roles'])->group(function () {
+Route::middleware(['auth', 'permission:view posts'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -41,6 +41,11 @@ Route::middleware(['auth', 'permission:view roles'])->group(function () {
     Route::get('/roles/{role}/delete', [RolesPermissionsController::class, 'destroyModal'])
         ->name('roles.delete');
 
+    Route::get('/categories/data', [CategoryController::class, 'data'])
+        ->name('categories.data');
+
+    Route::get('category/{category}/delete', [CategoryController::class, 'delete'])
+        ->name('category.delete');
+
     Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout')->middleware('auth');
 });
-

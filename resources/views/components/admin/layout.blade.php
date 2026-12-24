@@ -4,36 +4,30 @@
 <html lang="en">
 
 <head>
-    <base href="./">
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <meta name="description" content="CoreUI - Open Source Bootstrap Admin Template">
-    <meta name="author" content="Łukasz Holeczek">
-    <meta name="keyword" content="Bootstrap,Admin,Template,Open,Source,jQuery,CSS,HTML,RWD,Dashboard">
-    <title>{{ $title }}</title>
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="manifest" href="{{ asset('admin/css/assets/favicon/manifest.json') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="{{ asset('admin/css/assets/favicon/ms-icon-144x144.png') }}">
-    <meta name="theme-color" content="#ffffff">
-    <!-- Vendors styles-->
-    <link rel="stylesheet" href="{{ asset('admin/css/vendors/simplebar/css/simplebar.css') }}">
-    <link rel="stylesheet" href="{{ asset('admin/css/vendors/simplebar.css') }}">
-    <!-- Main styles for this application-->
-    <link rel="stylesheet" href="{{ asset('admin/css/vendors/simplebar.css') }}">
 
+    <base href="./">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ $title }}</title>
+
+    <link rel="icon" href="{{ asset('favicon.png') }}">
+
+     <script src="{{ asset('admin/js/config.js') }}"></script>
+    <script src="{{ asset('admin/js/color-modes.js') }}"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ asset('admin/css/vendors/simplebar/css/simplebar.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/examples.css') }}">
-
-    <script src="{{ asset('admin/js/config.js') }}"></script>
-    <script src="{{ asset('admin/js/color-modes.js') }}"></script>
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/roles.js'])
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"
+        integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
 </head>
+
 
 <body>
 
@@ -47,9 +41,7 @@
 
         <main class="body grow">
             <div class="container-lg px-4">
-
                 {{ $slot }}
-
             </div>
         </main>
 
@@ -57,26 +49,23 @@
 
     </div>
 
+
     <script src="{{ asset('admin/css/vendors/@coreui/coreui/js/coreui.bundle.min.js') }}"></script>
-    <script src="https://code.jquery.com/jquery-4.1.0.min.js"
-        integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+
+    <script src="{{ asset('admin/css/vendors/simplebar/js/simplebar.min.js') }}"></script>
+
+
     <script>
-        $(function() {
+        window.addEventListener('load', function() {
             setTimeout(function() {
                 $('.flash-message').fadeOut(500);
             }, 3000);
         });
     </script>
-    <script src="{{ asset('admin/css/vendors/simplebar/js/simplebar.min.js') }}"></script>
-    <script>
-        const header = document.querySelector("header.header");
 
-        document.addEventListener("scroll", () => {
-            if (header) {
-                header.classList.toggle("shadow-sm", document.documentElement.scrollTop > 0);
-            }
-        });
-    </script>
+
+    @stack('scripts')
+
 
 </body>
 
