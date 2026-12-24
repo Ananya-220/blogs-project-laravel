@@ -12,7 +12,7 @@
                 </div>
 
                 <div>
-                    <h5 class="mb-1 fw-semibold">
+                    <h5 class="mb-1 fw-semibold text-primary">
                         {{ $title }}
                     </h5>
 
