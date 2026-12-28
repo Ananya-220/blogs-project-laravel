@@ -23,11 +23,14 @@ class PostDataTable extends DataTable
         return (new EloquentDataTable($query))
             ->editColumn('image', function ($post) {
                 if ($post->image) {
-                    return '<div class="d-flex justify-content-center align-items-center">
-                                <img src="' . asset('storage/' . $post->image) . '"
-                                    width="50" height="50" class="rounded object-fit-cover">
-                            </div>';
+                    return '
+            <div class="d-flex justify-content-center align-items-center">
+                <img src="' . asset('storage/' . $post->image) . '"
+                    class="table-image"
+                    alt="Post Image">
+            </div>';
                 }
+
                 return '-';
             })
             ->editColumn('category_id', function ($post) {
