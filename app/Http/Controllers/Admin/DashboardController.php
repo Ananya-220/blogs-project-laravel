@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,7 +15,11 @@ class DashboardController extends Controller
     {
         $categoriesCount = Category::count();
 
-        return view('admin.dashboard' , compact('categoriesCount'));
+        $postsCount = Post::count();
+
+        $usersCount = User::count();
+
+        return view('admin.dashboard' , compact('categoriesCount' , 'postsCount' , 'usersCount'));
     }
 
     public function destroy(Request $request)
