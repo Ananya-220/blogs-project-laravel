@@ -10,5 +10,6 @@ import 'datatables.net-buttons-bs5';
 
 import './roles';
 import './category';
+import './posts';
 
 console.log('APP LOADED', typeof $.fn.DataTable);

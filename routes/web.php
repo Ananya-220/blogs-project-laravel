@@ -14,38 +14,57 @@ Route::get('/', function () {
     return view('welcome');
 })->name('index');
 
-// Register Page
-Route::get('/register', [RegisterController::class, 'create'])->name('register')->middleware('guest');
-Route::post('/register', [RegisterController::class, 'store'])->middleware('guest');
+// Register
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store']);
 
-// Login Page
-Route::get('/login', [SessionsController::class, 'create'])->name('login')->middleware('guest');
-Route::post('/login', [SessionsController::class, 'store'])->middleware('guest');
+    // Login
+    Route::get('/login', [SessionsController::class, 'create'])->name('login');
+    Route::post('/login', [SessionsController::class, 'store']);
+});
 
 // Admin Panel
-Route::middleware(['auth', 'permission:view posts'])->group(function () {
+Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('posts', PostsController::class);
-    Route::resource('category', CategoryController::class);
-    Route::resource('users', UsersController::class);
-    Route::resource('roles', RolesPermissionsController::class);
+    // Posts
+    Route::resource('posts', PostsController::class)
+        ->middleware('permission:view posts');
 
-    Route::get('/roles/{role}/permissions', [RolesPermissionsController::class, 'getPermissions'])
-        ->name('roles.permissions');
-
-    Route::put('/roles/{role}/permissions', [RolesPermissionsController::class, 'updatePermissions'])
-        ->name('roles.permissions.update');
-
-    Route::get('/roles/{role}/delete', [RolesPermissionsController::class, 'destroyModal'])
-        ->name('roles.delete');
+    // Categories
+    Route::resource('category', CategoryController::class)
+        ->middleware('permission:view categories');
 
     Route::get('/categories/data', [CategoryController::class, 'data'])
-        ->name('categories.data');
+        ->name('categories.data')
+        ->middleware('permission:view categories');
 
-    Route::get('category/{category}/delete', [CategoryController::class, 'delete'])
-        ->name('category.delete');
+    Route::get('/category/{category}/delete', [CategoryController::class, 'delete'])
+        ->name('category.delete')
+        ->middleware('permission:delete categories');
 
-    Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout')->middleware('auth');
+    // Users
+    Route::resource('users', UsersController::class)
+        ->middleware('permission:view users');
+
+    // Roles
+    Route::resource('roles', RolesPermissionsController::class)
+        ->middleware('permission:view roles');
+
+    Route::get('/roles/{role}/permissions', [RolesPermissionsController::class, 'getPermissions'])
+        ->name('roles.permissions')
+        ->middleware('permission:edit roles');
+
+    Route::put('/roles/{role}/permissions', [RolesPermissionsController::class, 'updatePermissions'])
+        ->name('roles.permissions.update')
+        ->middleware('permission:edit roles');
+
+    Route::get('/roles/{role}/delete', [RolesPermissionsController::class, 'destroyModal'])
+        ->name('roles.delete')
+        ->middleware('permission:delete roles');
+
+    // Logout
+    Route::post('/logout', [DashboardController::class, 'destroy'])->name('logout');
 });
