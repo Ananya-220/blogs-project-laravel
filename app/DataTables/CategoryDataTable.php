@@ -51,7 +51,7 @@ class CategoryDataTable extends DataTable
             ->setTableId('categoryTable')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->orderBy(0 ,'asc')
+            ->orderBy(0, 'asc')
             ->selectStyleSingle()
             ->buttons([
                 Button::make('excel'),
@@ -68,9 +68,11 @@ class CategoryDataTable extends DataTable
     {
         return [
 
-            Column::make('id')
-                ->title('ID')
-                ->addClass('text-center'),
+            Column::computed('DT_RowIndex')
+                ->title('Sr. No.')
+                ->addClass('text-center')
+                ->searchable(false)
+                ->orderable(false),
 
             Column::make('name')
                 ->title('Name')

@@ -25,25 +25,29 @@
                 Posts
             </a>
         </li>
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('category.index') }}">
-                <i class="fa-solid fa-folder-open me-5"></i>
-                Categories
-            </a>
-        </li>
-        <li class="nav-title">MANAGEMENT</li>
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('users.index') }}">
-                <i class="fa-solid fa-users me-5"></i>
-                Users
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('roles.index') }}">
-                <i class="fa-solid fa-user-shield me-5"></i>
-                Roles & Permissions
-            </a>
-        </li>
+        @if (auth()->user()->can('view categories'))
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('category.index') }}">
+                    <i class="fa-solid fa-folder-open me-5"></i>
+                    Categories
+                </a>
+            </li>
+        @endif
+        @if (auth()->user()->can('view roles'))
+            <li class="nav-title">MANAGEMENT</li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('users.index') }}">
+                    <i class="fa-solid fa-users me-5"></i>
+                    Users
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('roles.index') }}">
+                    <i class="fa-solid fa-user-shield me-5"></i>
+                    Roles & Permissions
+                </a>
+            </li>
+        @endif
         <li class="nav-title">SYSTEM</li>
         <li class="nav-item">
             <a class="nav-link" href="">

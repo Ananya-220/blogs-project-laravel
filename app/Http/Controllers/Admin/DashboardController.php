@@ -15,11 +15,17 @@ class DashboardController extends Controller
     {
         $categoriesCount = Category::count();
 
-        $postsCount = Post::count();
+        $postsCount = Auth::user()->can('view all posts')
+            ? Post::count()
+            : Post::where('user_id', Auth::id())->count();
 
-        $usersCount = User::count();
+        if (Auth::user()->can('view users')) {
+            $usersCount = User::count();
+        } else {
+            $usersCount = null;
+        }
 
-        return view('admin.dashboard' , compact('categoriesCount' , 'postsCount' , 'usersCount'));
+        return view('admin.dashboard', compact('categoriesCount', 'postsCount', 'usersCount'));
     }
 
     public function destroy(Request $request)
@@ -30,6 +36,6 @@ class DashboardController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success' , 'Logged Out Successfully!');
+        return redirect()->route('login')->with('success', 'Logged Out Successfully!');
     }
 }

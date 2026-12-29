@@ -17,6 +17,7 @@ class RolesPermissionsSeeder extends Seeder
         $permissions = [
 
             // Posts
+            'view all posts',
             'view posts',
             'create posts',
             'edit posts',

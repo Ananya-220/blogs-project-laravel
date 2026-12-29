@@ -4,6 +4,7 @@ namespace App\DataTables;
 
 use App\Models\Post;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
@@ -21,6 +22,7 @@ class PostDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         return (new EloquentDataTable($query))
+            ->addIndexColumn()
             ->editColumn('image', function ($post) {
                 if ($post->image) {
                     return '
@@ -61,8 +63,7 @@ class PostDataTable extends DataTable
      */
     public function query(Post $model): QueryBuilder
     {
-        return $model
-            ->with(['category', 'user']);
+        return $model->forUser(Auth::id());
     }
 
 
@@ -93,9 +94,11 @@ class PostDataTable extends DataTable
     {
         return [
 
-            Column::make('id')
-                ->title('ID')
-                ->addClass('text-center'),
+            Column::computed('DT_RowIndex')
+                ->title('Sr. No.')
+                ->addClass('text-center')
+                ->searchable(false)
+                ->orderable(false),
 
             Column::make('image')
                 ->title('Image')
