@@ -63,7 +63,18 @@ class PostDataTable extends DataTable
      */
     public function query(Post $model): QueryBuilder
     {
-        return $model->forUser(Auth::id());
+        $query = $model->newQuery()
+            ->with(['category', 'user'])
+            ->whereHas('category', function ($query) {
+                $query->active();
+            })
+            ->orderBy('id', 'asc');
+
+        if (!Auth::user()->can('view all posts')) {
+            $query->forUser(Auth::id());
+        }
+
+        return $query;
     }
 
 
@@ -96,9 +107,7 @@ class PostDataTable extends DataTable
 
             Column::computed('DT_RowIndex')
                 ->title('Sr. No.')
-                ->addClass('text-center')
-                ->searchable(false)
-                ->orderable(false),
+                ->addClass('text-center'),
 
             Column::make('image')
                 ->title('Image')

@@ -1,4 +1,4 @@
-@if (auth()->user()->can(['create categories', 'view categories']))
+@if (auth()->user()->can('view categories'))
 
     <x-admin.layout title="Category">
 
@@ -40,5 +40,5 @@
         @endpush
 
     </x-admin.layout>
-    
+
 @endif

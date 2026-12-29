@@ -13,17 +13,19 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $categoriesCount = Category::count();
+        $categoriesCount = Category::active()->count();
+
+        $postsQuery = Post::whereHas('category', function ($query) {
+            $query->active();
+        });
 
         $postsCount = Auth::user()->can('view all posts')
-            ? Post::count()
-            : Post::where('user_id', Auth::id())->count();
+            ? $postsQuery->count()
+            : $postsQuery->where('user_id', Auth::id())->count();
 
-        if (Auth::user()->can('view users')) {
-            $usersCount = User::count();
-        } else {
-            $usersCount = null;
-        }
+        $usersCount = Auth::user()->can('view users')
+            ? User::count()
+            : null;
 
         return view('admin.dashboard', compact('categoriesCount', 'postsCount', 'usersCount'));
     }
