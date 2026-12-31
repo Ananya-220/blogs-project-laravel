@@ -19,15 +19,19 @@ class RegisterController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
-            'password' => ['required', 'string', 'min:6', 'max:255']
+            'password' => ['required', 'string', 'min:6', 'max:255'],
         ]);
 
-        User::create([
+        $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('login')->with('success', 'Registration successful! Please login.');
+        $user->assignRole('User');
+
+        return redirect()
+            ->route('login')
+            ->with('success', 'Registration successful! Please login.');
     }
 }

@@ -3,35 +3,45 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        $admin = User::create([
-            'name' => 'Ananya',
-            'email' => 'ananya@example.com',
-            'password' => '12345678'
+        $this->call([
+            RolesPermissionsSeeder::class,
         ]);
 
-        $author = User::create([
-            'name' => 'Ana' ,
-            'email' => 'ana@example.com' ,
-            'password' => '12345678'
-        ]);
+        $admin = User::firstOrCreate(
+            ['email' => 'ananya@example.com'],
+            [
+                'name' => 'Ananya',
+                'password' => bcrypt('12345678'),
+            ]
+        );
 
-        $this->call([RolesPermissionsSeeder::class]);
+        $author = User::firstOrCreate(
+            ['email' => 'ana@example.com'],
+            [
+                'name' => 'Ana',
+                'password' => bcrypt('12345678'),
+            ]
+        );
+
+        $user = User::firstOrCreate(
+            ['email' => 'ananyasharma@example.com'],
+            [
+                'name' => 'Ananya Sharma',
+                'password' => bcrypt('12345678'),
+            ]
+        );
 
         $admin->assignRole('Admin');
         $author->assignRole('Author');
+        $user->assignRole('User');
     }
 }

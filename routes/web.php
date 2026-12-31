@@ -8,11 +8,19 @@ use App\Http\Controllers\Admin\PostsController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\RolesPermissionsController;
 use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\PostController;
+use App\Http\Controllers\Frontend\CommentController;
 
 // Landing Page
-Route::get('/', function () {
-    return view('welcome');
-})->name('index');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/post/{post}', [PostController::class, 'show'])
+    ->name('post.show');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])
+        ->name('comments.store');
+});
 
 // Register
 Route::middleware('guest')->group(function () {

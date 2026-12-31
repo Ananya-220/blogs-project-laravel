@@ -27,6 +27,11 @@ class Post extends Model
     {
         return $this->belongsTo(User::class);
     }
+    // Relationship: A post can have many comments
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 
     // Scope: Get only active posts
     public function scopeActive(Builder $query): Builder
