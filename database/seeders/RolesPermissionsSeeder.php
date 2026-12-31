@@ -43,7 +43,6 @@ class RolesPermissionsSeeder extends Seeder
 
             // Comments
             'view comments',
-            'create comments',
             'edit comments',
             'delete comments',
 

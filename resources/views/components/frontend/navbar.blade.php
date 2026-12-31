@@ -18,8 +18,8 @@
                 </li>
 
                 <li>
-                    <a href="#latest-posts">
-                        Articles
+                    <a href="">
+                        Posts
                     </a>
                 </li>
 
@@ -30,13 +30,13 @@
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="{{ route('about') }}">
                         About
                     </a>
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="{{ route('contact') }}">
                         Contact
                     </a>
                 </li>

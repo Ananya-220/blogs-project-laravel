@@ -35,4 +35,27 @@ class User extends Authenticatable
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+
+    public function getBadgeAttribute()
+    {
+        $role = $this->getRoleNames()->first();
+
+        if (!$role) {
+            return '<span class="badge bg-secondary rounded-pill">No Role</span>';
+        }
+
+        $badge = match ($role) {
+            'Admin' => 'danger',
+            'Author' => 'primary',
+            'User' => 'success',
+            default => 'secondary',
+        };
+
+        return '<span class="badge bg-' . $badge . ' rounded-pill">' . $role . '</span>';
+    }
 }

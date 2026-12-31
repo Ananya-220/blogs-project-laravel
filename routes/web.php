@@ -8,19 +8,25 @@ use App\Http\Controllers\Admin\PostsController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\RolesPermissionsController;
 use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\Admin\CommentsController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PostController;
+use App\Http\Controllers\Frontend\AboutController;
+use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\CommentController;
 
-// Landing Page
+// Landing Pages
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/post/{post}', [PostController::class, 'show'])
     ->name('post.show');
-
 Route::middleware('auth')->group(function () {
     Route::post('/posts/{post}/comments', [CommentController::class, 'store'])
         ->name('comments.store');
 });
+Route::get('/about', [AboutController::class, 'index'])
+    ->name('about');
+Route::get('/contact', [ContactController::class, 'index'])
+    ->name('contact');
 
 // Register
 Route::middleware('guest')->group(function () {
@@ -53,9 +59,21 @@ Route::middleware('auth')->group(function () {
         ->name('category.delete')
         ->middleware('permission:delete categories');
 
+    // Comments
+    Route::resource('comments', CommentsController::class)
+        ->middleware('permission:view comments');
+
+    Route::get('/comments/{comment}/delete', [CommentsController::class, 'delete'])
+        ->name('comments.delete')
+        ->middleware('permission:delete comments');
+
     // Users
     Route::resource('users', UsersController::class)
         ->middleware('permission:view users');
+
+    Route::get('/users/{user}/delete', [UsersController::class, 'delete'])
+        ->name('users.delete')
+        ->middleware('permission:delete users');
 
     // Roles
     Route::resource('roles', RolesPermissionsController::class)
