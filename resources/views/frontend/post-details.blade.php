@@ -1,7 +1,5 @@
 <x-frontend.layout title="Omnivibe - {{ $post->title }}">
 
-    <x-frontend.navbar />
-
     @php
         $comments = $post->comments;
         $readingTime = max(1, ceil(str_word_count(strip_tags($post->description)) / 200));
@@ -156,7 +154,5 @@
         </div>
 
     </section>
-
-    <x-frontend.footer />
 
 </x-frontend.layout>

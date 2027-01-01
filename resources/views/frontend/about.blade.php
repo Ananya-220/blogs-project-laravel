@@ -1,7 +1,5 @@
 <x-frontend.layout title="About - Omnivibe">
 
-    <x-frontend.navbar />
-
     <section class="about-hero">
         <div class="container">
 
@@ -329,7 +327,5 @@
         </div>
 
     </section>
-
-    <x-frontend.footer />
 
 </x-frontend.layout>

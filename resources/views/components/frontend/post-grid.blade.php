@@ -1,16 +1,18 @@
-@props(['posts'])
+@props(['posts', 'title' => null, 'subtitle' => null])
 
 <section class="posts-section">
     <div class="container">
 
-        <div class="section-title">
-            <h2>Latest Stories</h2>
-            <p>Explore our latest articles and insights.</p>
-        </div>
+        @if ($title)
+            <div class="section-title">
+                <h2>{{ $title }}</h2>
+                <p>{{ $subtitle }}</p>
+            </div>
+        @endif
 
         <div class="row">
 
-            @foreach ($posts as $post)
+            @forelse($posts as $post)
                 <div class="col-md-6 col-lg-4 mb-4">
 
                     <article class="post-card">
@@ -25,15 +27,13 @@
                                 {{ $post->category->name }}
                             </span>
 
-                            <h3>
-                                {{ $post->title }}
-                            </h3>
+                            <h3>{{ $post->title }}</h3>
 
                             <p>
                                 {{ Str::limit(strip_tags($post->description), 120) }}
                             </p>
 
-                            <a href="{{ route('post.show', $post) }}" class="primary-btn">
+                            <a href="{{ route('frontend.post.show', $post) }}" class="primary-btn">
                                 Read Article
                             </a>
 
@@ -42,7 +42,13 @@
                     </article>
 
                 </div>
-            @endforeach
+
+            @empty
+
+                <div class="col-12 text-center">
+                    <h4>No posts found.</h4>
+                </div>
+            @endforelse
 
         </div>
 

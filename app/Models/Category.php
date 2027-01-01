@@ -13,9 +13,9 @@ class Category extends Model
         'status'
     ];
 
-    public function expenses()
+    public function posts()
     {
-        // return $this->hasMany(Expense::class);
+        return $this->hasMany(Post::class);
     }
 
     public function user()
@@ -43,5 +43,4 @@ class Category extends Model
 
         return '<span class="badge rounded-pill p-2 text-white text-bg-danger">Inactive</span>';
     }
-
 }

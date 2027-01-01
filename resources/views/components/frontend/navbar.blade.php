@@ -18,13 +18,13 @@
                 </li>
 
                 <li>
-                    <a href="">
+                    <a href="{{ route('frontend.posts') }}">
                         Posts
                     </a>
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="">
                         Categories
                     </a>
                 </li>
@@ -90,12 +90,10 @@
                             {{-- Admin + Author --}}
 
                             @role('Admin|Author')
-
                                 <a href="{{ route('dashboard') }}">
                                     <i class="fa-solid fa-gauge"></i>
                                     Dashboard
                                 </a>
-
                             @endrole
 
 
@@ -112,12 +110,10 @@
                             {{-- Author Only --}}
 
                             @role('Author')
-
                                 <a href="#">
                                     <i class="fa-solid fa-file-lines"></i>
                                     My Posts
                                 </a>
-
                             @endrole
 
 
@@ -125,7 +121,6 @@
                             {{-- Admin Only --}}
 
                             @role('Admin')
-
                                 <a href="#">
                                     <i class="fa-solid fa-users"></i>
                                     Users
@@ -136,7 +131,6 @@
                                     <i class="fa-solid fa-layer-group"></i>
                                     Categories
                                 </a>
-
                             @endrole
 
 

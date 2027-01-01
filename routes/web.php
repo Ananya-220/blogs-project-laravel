@@ -17,8 +17,12 @@ use App\Http\Controllers\Frontend\CommentController;
 
 // Landing Pages
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/post/{post}', [PostController::class, 'show'])
-    ->name('post.show');
+Route::controller(PostController::class)->group(function () {
+    Route::get('/blog', 'index')
+        ->name('frontend.posts');
+    Route::get('/blog/{post}', 'show')
+        ->name('frontend.post.show');
+});
 Route::middleware('auth')->group(function () {
     Route::post('/posts/{post}/comments', [CommentController::class, 'store'])
         ->name('comments.store');

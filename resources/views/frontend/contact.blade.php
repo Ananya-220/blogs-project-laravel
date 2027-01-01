@@ -1,7 +1,5 @@
 <x-frontend.layout title="Contact - Omnivibe">
 
-    <x-frontend.navbar />
-
     <!-- Contact Hero -->
     <section class="contact-hero">
 
@@ -144,7 +142,5 @@
         </div>
 
     </section>
-
-    <x-frontend.footer />
 
 </x-frontend.layout>

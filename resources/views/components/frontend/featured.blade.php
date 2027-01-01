@@ -51,7 +51,7 @@
                 </div>
 
 
-                <a href="{{ route('post.show', $featuredPost) }}" class="primary-btn">
+                <a href="{{ route('frontend.post.show', $featuredPost) }}" class="primary-btn">
                     Read Article
                 </a>
 
