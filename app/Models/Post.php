@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
@@ -58,5 +61,24 @@ class Post extends Model
     public function scopePublished(Builder $query): void
     {
         $query->where('status', 1);
+    }
+
+    // Accessor: remove scripts from the editor HTML before it is used
+    protected function description(): Attribute
+    {
+        return Attribute::make(
+            get: function (?string $value) {
+                $config = (new HtmlSanitizerConfig())
+                    ->allowSafeElements()
+                    ->allowAttribute('style', '*')
+                    ->allowAttribute('class', '*')
+                    ->allowRelativeLinks()
+                    ->allowRelativeMedias()
+                    ->allowMediaSchemes(['http', 'https', 'data'])
+                    ->withMaxInputLength(-1);
+
+                return (new HtmlSanitizer($config))->sanitize($value ?? '');
+            }
+        );
     }
 }

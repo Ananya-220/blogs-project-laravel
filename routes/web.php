@@ -42,7 +42,8 @@ Route::middleware('guest')->group(function () {
 
     // Login
     Route::get('/login', [SessionsController::class, 'create'])->name('login');
-    Route::post('/login', [SessionsController::class, 'store']);
+    Route::post('/login', [SessionsController::class, 'store'])
+        ->middleware('throttle:5,1');
 });
 
 // Admin Panel
@@ -52,23 +53,30 @@ Route::middleware('auth')->group(function () {
 
     // Posts
     Route::resource('posts', PostsController::class)
-        ->middleware('permission:view posts');
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->middlewareFor('index', 'permission:view posts')
+        ->middlewareFor('store', 'permission:create posts')
+        ->middlewareFor('update', 'permission:edit posts')
+        ->middlewareFor('destroy', 'permission:delete posts');
 
     // Categories
     Route::resource('category', CategoryController::class)
-        ->middleware('permission:view categories');
-
-    Route::get('/categories/data', [CategoryController::class, 'data'])
-        ->name('categories.data')
-        ->middleware('permission:view categories');
+        ->except(['show'])
+        ->middlewareFor('index', 'permission:view categories')
+        ->middlewareFor(['create', 'store'], 'permission:create categories')
+        ->middlewareFor(['edit', 'update'], 'permission:edit categories')
+        ->middlewareFor('destroy', 'permission:delete categories');
 
     Route::get('/category/{category}/delete', [CategoryController::class, 'delete'])
         ->name('category.delete')
         ->middleware('permission:delete categories');
 
-    // Comments
+    // Comments (new comments are created by the frontend route above)
     Route::resource('comments', CommentsController::class)
-        ->middleware('permission:view comments');
+        ->only(['index', 'edit', 'update', 'destroy'])
+        ->middlewareFor('index', 'permission:view comments')
+        ->middlewareFor(['edit', 'update'], 'permission:edit comments')
+        ->middlewareFor('destroy', 'permission:delete comments');
 
     Route::get('/comments/{comment}/delete', [CommentsController::class, 'delete'])
         ->name('comments.delete')
@@ -76,7 +84,11 @@ Route::middleware('auth')->group(function () {
 
     // Users
     Route::resource('users', UsersController::class)
-        ->middleware('permission:view users');
+        ->except(['show'])
+        ->middlewareFor('index', 'permission:view users')
+        ->middlewareFor(['create', 'store'], 'permission:create users')
+        ->middlewareFor(['edit', 'update'], 'permission:edit users')
+        ->middlewareFor('destroy', 'permission:delete users');
 
     Route::get('/users/{user}/delete', [UsersController::class, 'delete'])
         ->name('users.delete')
@@ -84,7 +96,11 @@ Route::middleware('auth')->group(function () {
 
     // Roles
     Route::resource('roles', RolesPermissionsController::class)
-        ->middleware('permission:view roles');
+        ->except(['show'])
+        ->middlewareFor('index', 'permission:view roles')
+        ->middlewareFor(['create', 'store'], 'permission:create roles')
+        ->middlewareFor(['edit', 'update'], 'permission:edit roles')
+        ->middlewareFor('destroy', 'permission:delete roles');
 
     Route::get('/roles/{role}/permissions', [RolesPermissionsController::class, 'getPermissions'])
         ->name('roles.permissions')

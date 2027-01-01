@@ -10,34 +10,28 @@ class HomeController extends Controller
 {
     public function index()
     {
+        // Published posts from active categories
+        $visible = fn($query) => $query->published()
+            ->whereHas('category', fn($category) => $category->active());
+
         $posts = Post::with(['category', 'user'])
-            ->where('status', 1)
+            ->where($visible)
             ->latest()
             ->take(3)
             ->get();
 
-        $featuredPost = Post::with(['category', 'user'])
-            ->where('status', 1)
-            ->latest()
-            ->first();
+        $featuredPost = $posts->first();
 
-        $categories = Category::with([
-            'posts' => function ($query) {
-                $query->with(['category', 'user'])
-                    ->where('status', 1)
+        $categories = Category::active()
+            ->whereHas('posts', fn($query) => $query->published())
+            ->with([
+                'posts' => fn($query) => $query->published()
+                    ->with(['category', 'user'])
                     ->latest()
-                    ->take(3);
-            }
-        ])
-            ->whereHas('posts', function ($query) {
-                $query->where('status', 1);
-            })
+                    ->take(3),
+            ])
             ->get();
 
-        return view('frontend.home', compact(
-            'posts',
-            'featuredPost',
-            'categories'
-        ));
+        return view('frontend.home', compact('posts', 'featuredPost', 'categories'));
     }
 }

@@ -12,6 +12,9 @@ class CommentController extends Controller
 {
     public function store(Request $request, Post $post)
     {
+        // No comments on drafts or inactive categories
+        abort_unless($post->status && $post->category?->status, 404);
+
         $request->validate([
             'comment' => 'required|string|max:1000',
         ]);
@@ -20,8 +23,9 @@ class CommentController extends Controller
             'user_id' => Auth::id(),
             'post_id' => $post->id,
             'comment' => $request->comment,
+            'status' => 'pending',
         ]);
 
-        return back()->with('success', 'Comment added successfully.');
+        return back()->with('success', 'Comment submitted and waiting for approval.');
     }
 }

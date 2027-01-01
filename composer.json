@@ -13,6 +13,7 @@
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "spatie/laravel-permission": "^8.6",
+        "symfony/html-sanitizer": "^8.2",
         "yajra/laravel-datatables": "^13.0"
     },
     "require-dev": {

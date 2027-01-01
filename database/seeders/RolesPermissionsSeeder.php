@@ -43,6 +43,7 @@ class RolesPermissionsSeeder extends Seeder
 
             // Comments
             'view comments',
+            'create comments',
             'edit comments',
             'delete comments',
 
@@ -69,10 +70,10 @@ class RolesPermissionsSeeder extends Seeder
 
         $author = Role::firstOrCreate(['name' => 'Author']);
 
-        $author->givePermissionTo(['view posts','create posts','edit posts','delete posts','view categories','view comments','create comments','edit comments','delete comments']);
+        $author->givePermissionTo(['view posts', 'create posts', 'edit posts', 'delete posts', 'view categories', 'view comments', 'create comments', 'edit comments', 'delete comments']);
 
         $user = Role::firstOrCreate(['name' => 'User']);
 
-        $user->givePermissionTo(['view posts','view categories','create comments']);
+        $user->givePermissionTo(['view posts', 'view categories', 'create comments']);
     }
 }

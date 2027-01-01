@@ -30,7 +30,7 @@ class RolesPermissionsController extends Controller
 
             $parts = explode(' ', $permission->name);
 
-            $module = $parts[1];
+            $module = last($parts);
 
             $permissions[$module][] = $permission;
         }

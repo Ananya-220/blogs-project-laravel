@@ -60,11 +60,9 @@
         @endcan
 
 
-
-        <li class="nav-title">MANAGEMENT</li>
-
-
         @can('view users')
+            <li class="nav-title">MANAGEMENT</li>
+            
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
                     <i class="fa-solid fa-users me-5"></i>
