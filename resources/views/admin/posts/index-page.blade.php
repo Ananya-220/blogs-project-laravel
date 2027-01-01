@@ -4,7 +4,7 @@
 
         <h1 class="mb-0">Posts</h1>
 
-        @if(auth()->user()->can('create posts'))
+        @if (auth()->user()->can('create posts'))
             <button class="btn btn-primary" data-coreui-toggle="offcanvas" data-coreui-target="#addPostOffcanvas">
 
                 <i class="fa-solid fa-plus me-2"></i>
@@ -15,8 +15,7 @@
 
     </div>
 
-    @if(auth()->user()->can('view posts'))
-
+    @if (auth()->user()->can('view posts'))
         <x-admin.table-card title="Posts Table">
 
             <div class="table-responsive">
@@ -26,10 +25,9 @@
             </div>
 
         </x-admin.table-card>
-
     @endif
 
-    @if(auth()->user()->can('create posts'))
+    @if (auth()->user()->can('create posts'))
 
         <x-admin.offcanvas id="addPostOffcanvas" title="Add Post" data-show="{{ $errors->any() ? 'true' : 'false' }}">
 
@@ -88,7 +86,7 @@
                     <label class="form-label fw-semibold">
                         Description
                     </label>
-                    <textarea name="description" rows="6" class="form-control" placeholder="Write something..."></textarea>
+                    <textarea name="description" id="description" class="form-control">{{ old('description') }}</textarea>
                 </div>
 
 

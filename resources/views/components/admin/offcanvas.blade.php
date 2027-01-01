@@ -1,7 +1,7 @@
 @props(['id', 'title', 'placement' => 'end'])
 
 <div {{ $attributes->merge(['class' => "offcanvas offcanvas-$placement"]) }} tabindex="-1" id="{{ $id }}"
-    style="width:700px" aria-labelledby="{{ $id }}Label">
+    style="width:1000px" aria-labelledby="{{ $id }}Label">
 
     <div class="offcanvas-header">
 

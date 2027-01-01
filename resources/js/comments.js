@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 $(function () {
 
     // Open Edit Comment Modal
@@ -124,7 +126,7 @@ $(function () {
         });
 
     });
-    
+
     // Delete Comment
     $(document).on('submit', '#deleteCommentForm', function (e) {
 

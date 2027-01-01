@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 $(function () {
 
     // Open Create User Modal
@@ -239,6 +241,6 @@ $(function () {
 
         });
 
-    }); 
+    });
 
 });

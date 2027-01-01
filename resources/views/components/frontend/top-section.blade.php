@@ -21,7 +21,7 @@
 
                 <div class="hero-actions">
 
-                    <a href="#latest-posts" class="primary-btn">
+                    <a href="{{ route('frontend.posts') }}" class="primary-btn">
                         Explore Articles
                     </a>
 

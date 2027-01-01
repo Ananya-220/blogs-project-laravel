@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 // Open Create Category Modal
 $(function () {
     $('#addCategory').on('click', function () {

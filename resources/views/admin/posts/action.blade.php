@@ -135,7 +135,7 @@
                     <label class="form-label">
                         <strong>Description</strong>
                     </label>
-                    <textarea name="description" rows="5" class="form-control">{{ $post->description }}</textarea>
+                    <textarea name="description" id="description" class="form-control">{{ $post->description }}</textarea>
                 </div>
 
                 <div class="mb-3">

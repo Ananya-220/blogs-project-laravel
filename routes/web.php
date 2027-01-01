@@ -13,6 +13,7 @@ use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\AboutController;
 use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\FrontendCategoryController;
 use App\Http\Controllers\Frontend\CommentController;
 
 // Landing Pages
@@ -23,6 +24,8 @@ Route::controller(PostController::class)->group(function () {
     Route::get('/blog/{post}', 'show')
         ->name('frontend.post.show');
 });
+Route::get('/categories', [FrontendCategoryController::class, 'index'])
+    ->name('frontend.categories');
 Route::middleware('auth')->group(function () {
     Route::post('/posts/{post}/comments', [CommentController::class, 'store'])
         ->name('comments.store');

@@ -52,5 +52,12 @@
 
         </div>
 
+        <div class="text-center mt-5">
+            <a href="{{ route('frontend.posts') }}" class="view-posts-btn">
+                View All Posts
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
     </div>
 </section>

@@ -13,7 +13,7 @@ class HomeController extends Controller
         $posts = Post::with(['category', 'user'])
             ->where('status', 1)
             ->latest()
-            ->take(6)
+            ->take(3)
             ->get();
 
         $featuredPost = Post::with(['category', 'user'])

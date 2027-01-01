@@ -20,12 +20,10 @@
     <script src="{{ asset('admin/js/color-modes.js') }}"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
     <link rel="stylesheet" href="{{ asset('admin/css/vendors/simplebar/css/simplebar.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/examples.css') }}">
-    <script src="https://code.jquery.com/jquery-4.1.0.min.js"
-        integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk=" crossorigin="anonymous"></script>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
 </head>
@@ -51,11 +49,9 @@
 
     </div>
 
-
     <script src="{{ asset('admin/css/vendors/@coreui/coreui/js/coreui.bundle.min.js') }}"></script>
 
     <script src="{{ asset('admin/css/vendors/simplebar/js/simplebar.min.js') }}"></script>
-
 
     <script>
         window.addEventListener('load', function() {

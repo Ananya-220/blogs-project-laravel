@@ -1,15 +1,40 @@
-document.addEventListener('DOMContentLoaded', () => {
+import $ from 'jquery';
 
-    const offcanvasElement = document.getElementById('addPostOffcanvas');
+$(document).on('click', '.editPostBtn', function (e) {
 
-    if (!offcanvasElement) return;
+    e.preventDefault();
 
-    if (offcanvasElement.dataset.show === 'true') {
+    let url = $(this).data('url');
 
-        const offcanvas = coreui.OffCanvas.getOrCreateInstance(offcanvasElement);
+    $.ajax({
 
-        offcanvas.show();
+        url: url,
+        type: 'GET',
 
-    }
+        success: function (response) {
+
+            $('#editPostOffcanvasContent').html(response);
+
+            let offcanvasElement = document.getElementById('editPostOffcanvas');
+
+            let offcanvas = coreui.Offcanvas.getOrCreateInstance(offcanvasElement);
+
+            offcanvas.show();
+
+
+            // Initialize Summernote after loading content
+            $('#description').summernote({
+                height: 350,
+                placeholder: 'Write your blog here...',
+                tabsize: 2
+            });
+
+        },
+
+        error: function (xhr) {
+            console.log(xhr);
+        }
+
+    });
 
 });

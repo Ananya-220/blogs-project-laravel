@@ -54,4 +54,9 @@ class Post extends Model
 
         return '<span class="badge rounded-pill p-2 text-white text-bg-warning">Draft</span>';
     }
+
+    public function scopePublished(Builder $query): void
+    {
+        $query->where('status', 1);
+    }
 }

@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 // Create Role Modal
 $(function () {
     $('#addRole').on('click', function () {

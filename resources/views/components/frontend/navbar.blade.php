@@ -24,7 +24,7 @@
                 </li>
 
                 <li>
-                    <a href="">
+                    <a href="{{ route('frontend.categories') }}">
                         Categories
                     </a>
                 </li>
